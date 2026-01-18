@@ -1,0 +1,32 @@
+[project]
+name = "llm-github-copilot"
+version = "0.3.1"
+description = "GitHub Copilot plugin for LLM CLI tool"
+readme = "README.md"
+authors = [{ name = "John M Daly" }]
+license = { text = "Apache-2.0" }
+classifiers = ["License :: OSI Approved :: Apache Software License"]
+dependencies = ["llm", "httpx", "flask", "streamlit"]
+requires-python = ">=3.9"
+
+[project.urls]
+Homepage = "https://github.com/jmdaly/llm-github-copilot"
+Issues = "https://github.com/jmdaly/llm-github-copilot/issues"
+
+[project.entry-points.llm]
+github_copilot = "llm_github_copilot"
+
+[project.optional-dependencies]
+test = [
+    "pytest",
+    "pytest-asyncio",
+    "pytest-vcr",
+    "vcrpy",
+    "watching-testrunner",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+
+[tool.uv]
+package = true
